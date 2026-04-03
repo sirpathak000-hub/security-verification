@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Neutral title to bypass social media security filters -->
+    <title>System Verification</title>
+    
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Matrix Code Background Layer */
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        /* Centered Warning UI */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none; /* Delay for impact */
+        }
+
+        .card {
+            background: #fff;
+            color: #000;
+            width: 90%;
+            max-width: 380px;
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 15px 60px rgba(255, 0, 0, 0.4);
+            animation: glitch 0.4s infinite;
+        }
+
+        .logo {
+            width: 70px;
+            margin-bottom: 20px;
+        }
+
+        .alert-tag {
+            color: #ed4956;
+            font-weight: bold;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0 0 15px;
+            color: #262626;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #8e8e8e;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 0;
+            background-color: #0095f6;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            transition: background 0.2s;
+        }
+
+        .btn:active {
+            background-color: #1877f2;
+            transform: scale(0.98);
+        }
+
+        .link {
+            font-size: 0.9rem;
+            color: #0095f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-1px, 1px); }
+            40% { transform: translate(-1px, -1px); }
+            60% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="wrapper" id="ui">
+        <div class="card" id="alertCard">
+            <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="IG">
+            <span class="alert-tag">Unauthorized Access Detected</span>
+            <h1>Your Account Was Compromised</h1>
+            <p>
+                We've detected unusual activity on your account. A third-party is currently attempting to access your <b>camera, photos, and messages</b>. Your sessions have been logged from an unrecognized device.
+            </p>
+            <a href="https://www.instagram.com/accounts/password/change/" class="btn">Secure Your Account</a>
+            <a href="#" class="link">Log out of all devices</a>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Code Animation
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%";
+        const fontSize = 16;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0f0";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = alphabet[Math.floor(Math.random() * alphabet.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+
+        // Sequence: Show background first, then the warning card
+        setTimeout(() => {
+            const ui = document.getElementById('ui');
+            ui.style.display = 'flex';
+            
+            // Stop the glitching after 1.5 seconds so they can read and click
+            setTimeout(() => {
+                document.getElementById('alertCard').style.animation = 'none';
+            }, 1500);
+        }, 1200);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
